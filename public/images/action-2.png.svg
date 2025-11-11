@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="350" viewBox="0 0 300 350">
+  <defs>
+    <linearGradient id="action2Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffa500;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff8c00;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <ellipse cx="150" cy="80" rx="50" ry="60" fill="url(#action2Grad)"/>
+  <rect x="100" y="130" width="100" height="150" rx="15" fill="url(#action2Grad)" transform="rotate(15 150 200)"/>
+  <rect x="50" y="140" width="35" height="100" rx="17" fill="url(#action2Grad)" transform="rotate(-60 67 190)"/>
+  <rect x="215" y="140" width="35" height="100" rx="17" fill="url(#action2Grad)" transform="rotate(45 232 190)"/>
+  <line x1="240" y1="100" x2="290" y2="110" stroke="#ffffff" stroke-width="4" opacity="0.7"/>
+  <line x1="230" y1="130" x2="280" y2="145" stroke="#ffffff" stroke-width="4" opacity="0.7"/>
+  <line x1="235" y1="160" x2="285" y2="180" stroke="#ffffff" stroke-width="4" opacity="0.7"/>
+  <text x="150" y="320" font-size="32" fill="white" text-anchor="middle" font-weight="bold">POWER!</text>
+</svg>

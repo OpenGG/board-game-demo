@@ -1,0 +1,606 @@
+{
+  "version": "5.0",
+  "title": "漫画分镜演示 - Demo Story",
+  "author": "Claude",
+  "description": "展示所有功能的示例故事：2D/3D混合、摄像机动画、多种过渡效果",
+  "settings": {
+    "autoPlay": true,
+    "loop": true,
+    "backgroundColor": "#1a1a2e",
+    "ambientLightColor": "#ffffff",
+    "ambientLightIntensity": 0.3
+  },
+  "pages": [
+    {
+      "id": "page_1",
+      "name": "开场 - 英雄登场",
+      "entities": [
+        {
+          "id": "main_camera",
+          "type": "Camera",
+          "fov": 60,
+          "position": [0, 0, 12],
+          "lookAt": [0, 0, 0],
+          "near": 0.1,
+          "far": 1000
+        },
+        {
+          "id": "key_light",
+          "type": "Light",
+          "lightType": "directional",
+          "color": "#ffd700",
+          "intensity": 1.5,
+          "position": [5, 5, 5],
+          "castShadow": true
+        },
+        {
+          "id": "fill_light",
+          "type": "Light",
+          "lightType": "point",
+          "color": "#4169e1",
+          "intensity": 0.8,
+          "position": [-5, 3, 3]
+        },
+        {
+          "id": "panel_hero",
+          "type": "Panel",
+          "layout": {
+            "position": [0, 0, 0],
+            "size": [6, 8]
+          },
+          "borderColor": "#00ffff",
+          "borderWidth": 0.03,
+          "backgroundColor": "#0a0a15",
+          "backgroundOpacity": 0.2
+        },
+        {
+          "id": "hero_bg",
+          "type": "Subject",
+          "parent": "panel_hero",
+          "image": "/images/bg-city.jpg.svg",
+          "layout": {
+            "position": [0, 0, -0.3],
+            "size": [6, 8]
+          },
+          "opacity": 0.6
+        },
+        {
+          "id": "hero_character",
+          "type": "Subject",
+          "parent": "panel_hero",
+          "image": "/images/hero.png.svg",
+          "billboard": true,
+          "layout": {
+            "position": [0, -1, 0],
+            "size": [4, 6]
+          },
+          "transparent": true,
+          "emissive": "#ff6b6b",
+          "emissiveIntensity": 0.3
+        }
+      ],
+      "timeline": [
+        {
+          "type": "panel_in",
+          "target": "panel_hero",
+          "effect": "scaleIn",
+          "duration": 1.5,
+          "ease": "back.out(1.7)"
+        },
+        {
+          "type": "wait",
+          "duration": 0.5
+        },
+        {
+          "type": "panel_activate",
+          "target": "panel_hero",
+          "highlightColor": "#00ffff",
+          "highlightIntensity": 0.6
+        },
+        {
+          "type": "subject_breathe",
+          "target": "hero_character",
+          "amplitude": 0.08,
+          "frequency": 1.2
+        },
+        {
+          "type": "camera_animate",
+          "target": "main_camera",
+          "to": {
+            "position": [0, -1, 10],
+            "fov": 50
+          },
+          "duration": 2,
+          "ease": "power2.inOut"
+        },
+        {
+          "type": "wait",
+          "duration": 2
+        },
+        {
+          "type": "subject_stop",
+          "target": "hero_character"
+        },
+        {
+          "type": "panel_deactivate",
+          "target": "panel_hero"
+        }
+      ],
+      "transitionIn": {
+        "type": "scaleOut",
+        "duration": 1.5,
+        "ease": "back.out(1.7)"
+      },
+      "transitionOut": {
+        "type": "cubeRotate",
+        "duration": 1.2,
+        "direction": "left",
+        "ease": "power2.inOut"
+      },
+      "holdDuration": 1
+    },
+    {
+      "id": "page_2",
+      "name": "对话场景 - 交替对话",
+      "entities": [
+        {
+          "id": "main_camera",
+          "type": "Camera",
+          "fov": 55,
+          "position": [0, 0, 14],
+          "lookAt": [0, 0, 0]
+        },
+        {
+          "id": "scene_light",
+          "type": "Light",
+          "lightType": "directional",
+          "color": "#ffffff",
+          "intensity": 1.2,
+          "position": [3, 5, 5]
+        },
+        {
+          "id": "panel_left",
+          "type": "Panel",
+          "layout": {
+            "position": [-4, 0, 0],
+            "size": [3.5, 6]
+          },
+          "borderColor": "#ff6b6b",
+          "borderWidth": 0.02,
+          "backgroundColor": "#2a1a1a",
+          "backgroundOpacity": 0.15
+        },
+        {
+          "id": "character_a",
+          "type": "Subject",
+          "parent": "panel_left",
+          "image": "/images/character-a.png.svg",
+          "billboard": true,
+          "layout": {
+            "position": [0, 0, 0],
+            "size": [3, 5]
+          },
+          "transparent": true
+        },
+        {
+          "id": "panel_right",
+          "type": "Panel",
+          "layout": {
+            "position": [4, 0, 0],
+            "size": [3.5, 6]
+          },
+          "borderColor": "#4ecdc4",
+          "borderWidth": 0.02,
+          "backgroundColor": "#1a2a2a",
+          "backgroundOpacity": 0.15
+        },
+        {
+          "id": "character_b",
+          "type": "Subject",
+          "parent": "panel_right",
+          "image": "/images/character-b.png.svg",
+          "billboard": true,
+          "layout": {
+            "position": [0, 0, 0],
+            "size": [3, 5]
+          },
+          "transparent": true
+        }
+      ],
+      "timeline": [
+        {
+          "type": "parallel",
+          "events": [
+            {
+              "type": "panel_in",
+              "target": "panel_left",
+              "effect": "flyIn",
+              "from": "left",
+              "duration": 1
+            },
+            {
+              "type": "panel_in",
+              "target": "panel_right",
+              "effect": "flyIn",
+              "from": "right",
+              "duration": 1
+            }
+          ]
+        },
+        {
+          "type": "wait",
+          "duration": 0.5
+        },
+        {
+          "type": "panel_activate",
+          "target": "panel_left"
+        },
+        {
+          "type": "subject_breathe",
+          "target": "character_a"
+        },
+        {
+          "type": "camera_animate",
+          "target": "main_camera",
+          "to": {
+            "position": [-4, 0, 11],
+            "lookAt": [-4, 0, 0]
+          },
+          "duration": 1.5
+        },
+        {
+          "type": "wait",
+          "duration": 2
+        },
+        {
+          "type": "subject_stop",
+          "target": "character_a"
+        },
+        {
+          "type": "panel_deactivate",
+          "target": "panel_left"
+        },
+        {
+          "type": "panel_activate",
+          "target": "panel_right"
+        },
+        {
+          "type": "subject_breathe",
+          "target": "character_b"
+        },
+        {
+          "type": "camera_animate",
+          "target": "main_camera",
+          "to": {
+            "position": [4, 0, 11],
+            "lookAt": [4, 0, 0]
+          },
+          "duration": 1.5
+        },
+        {
+          "type": "wait",
+          "duration": 2
+        },
+        {
+          "type": "subject_stop",
+          "target": "character_b"
+        },
+        {
+          "type": "panel_deactivate",
+          "target": "panel_right"
+        },
+        {
+          "type": "camera_animate",
+          "target": "main_camera",
+          "to": {
+            "position": [0, 0, 14],
+            "lookAt": [0, 0, 0]
+          },
+          "duration": 1.5
+        }
+      ],
+      "transitionIn": {
+        "type": "fadeIn",
+        "duration": 0.8
+      },
+      "transitionOut": {
+        "type": "wipe",
+        "duration": 1,
+        "direction": "left"
+      },
+      "holdDuration": 1
+    },
+    {
+      "id": "page_3",
+      "name": "动作场景 - 复杂布局",
+      "entities": [
+        {
+          "id": "main_camera",
+          "type": "Camera",
+          "fov": 65,
+          "position": [0, 0, 15],
+          "lookAt": [0, 0, 0]
+        },
+        {
+          "id": "dramatic_light",
+          "type": "Light",
+          "lightType": "directional",
+          "color": "#ff4500",
+          "intensity": 2,
+          "position": [0, 10, 5]
+        },
+        {
+          "id": "panel_top",
+          "type": "Panel",
+          "layout": {
+            "position": [0, 3.5, 0],
+            "size": [8, 3]
+          },
+          "borderColor": "#ff6347",
+          "borderWidth": 0.03
+        },
+        {
+          "id": "action_bg_top",
+          "type": "Subject",
+          "parent": "panel_top",
+          "image": "/images/explosion.jpg.svg",
+          "layout": {
+            "position": [0, 0, -0.2],
+            "size": [8, 3]
+          },
+          "emissive": "#ff4500",
+          "emissiveIntensity": 0.5
+        },
+        {
+          "id": "panel_bottom_left",
+          "type": "Panel",
+          "layout": {
+            "position": [-3, -2, 0],
+            "size": [3.5, 4]
+          },
+          "borderColor": "#32cd32",
+          "borderWidth": 0.02
+        },
+        {
+          "id": "character_action_1",
+          "type": "Subject",
+          "parent": "panel_bottom_left",
+          "image": "/images/action-1.png.svg",
+          "billboard": true,
+          "layout": {
+            "position": [0, 0, 0],
+            "size": [3, 3.5]
+          },
+          "transparent": true
+        },
+        {
+          "id": "panel_bottom_right",
+          "type": "Panel",
+          "layout": {
+            "position": [3, -2, 0],
+            "size": [3.5, 4]
+          },
+          "borderColor": "#ffa500",
+          "borderWidth": 0.02
+        },
+        {
+          "id": "character_action_2",
+          "type": "Subject",
+          "parent": "panel_bottom_right",
+          "image": "/images/action-2.png.svg",
+          "billboard": true,
+          "layout": {
+            "position": [0, 0, 0],
+            "size": [3, 3.5]
+          },
+          "transparent": true
+        }
+      ],
+      "timeline": [
+        {
+          "type": "panel_in",
+          "target": "panel_top",
+          "effect": "flyIn",
+          "from": "top",
+          "duration": 0.8
+        },
+        {
+          "type": "panel_activate",
+          "target": "panel_top",
+          "highlightColor": "#ff4500",
+          "highlightIntensity": 0.8
+        },
+        {
+          "type": "light_animate",
+          "target": "dramatic_light",
+          "to": {
+            "intensity": 3,
+            "color": "#ff6347"
+          },
+          "duration": 0.5
+        },
+        {
+          "type": "wait",
+          "duration": 1.5
+        },
+        {
+          "type": "panel_deactivate",
+          "target": "panel_top"
+        },
+        {
+          "type": "parallel",
+          "events": [
+            {
+              "type": "panel_in",
+              "target": "panel_bottom_left",
+              "effect": "flyIn",
+              "from": "left",
+              "duration": 0.6
+            },
+            {
+              "type": "panel_in",
+              "target": "panel_bottom_right",
+              "effect": "flyIn",
+              "from": "right",
+              "duration": 0.6
+            }
+          ]
+        },
+        {
+          "type": "panel_activate",
+          "target": "panel_bottom_left"
+        },
+        {
+          "type": "subject_breathe",
+          "target": "character_action_1",
+          "amplitude": 0.1,
+          "frequency": 2
+        },
+        {
+          "type": "wait",
+          "duration": 1
+        },
+        {
+          "type": "panel_deactivate",
+          "target": "panel_bottom_left"
+        },
+        {
+          "type": "subject_stop",
+          "target": "character_action_1"
+        },
+        {
+          "type": "panel_activate",
+          "target": "panel_bottom_right"
+        },
+        {
+          "type": "subject_breathe",
+          "target": "character_action_2",
+          "amplitude": 0.1,
+          "frequency": 2
+        },
+        {
+          "type": "wait",
+          "duration": 1
+        },
+        {
+          "type": "subject_stop",
+          "target": "character_action_2"
+        },
+        {
+          "type": "panel_deactivate",
+          "target": "panel_bottom_right"
+        }
+      ],
+      "transitionIn": {
+        "type": "flip",
+        "duration": 1.2,
+        "direction": "left"
+      },
+      "transitionOut": {
+        "type": "particleDissolve",
+        "duration": 2
+      },
+      "holdDuration": 1
+    },
+    {
+      "id": "page_4",
+      "name": "结尾 - 全屏特写",
+      "entities": [
+        {
+          "id": "main_camera",
+          "type": "Camera",
+          "fov": 50,
+          "position": [0, 0, 10],
+          "lookAt": [0, 0, 0]
+        },
+        {
+          "id": "finale_light",
+          "type": "Light",
+          "lightType": "point",
+          "color": "#ffffff",
+          "intensity": 1,
+          "position": [0, 0, 8]
+        },
+        {
+          "id": "panel_fullscreen",
+          "type": "Panel",
+          "layout": {
+            "position": [0, 0, 0],
+            "size": [10, 10]
+          },
+          "borderColor": "#ffffff",
+          "borderWidth": 0.05,
+          "backgroundColor": "#000000",
+          "backgroundOpacity": 0.3
+        },
+        {
+          "id": "finale_image",
+          "type": "Subject",
+          "parent": "panel_fullscreen",
+          "image": "/images/finale.jpg.svg",
+          "layout": {
+            "position": [0, 0, 0],
+            "size": [9, 9]
+          },
+          "emissive": "#4169e1",
+          "emissiveIntensity": 0.4
+        }
+      ],
+      "timeline": [
+        {
+          "type": "panel_in",
+          "target": "panel_fullscreen",
+          "effect": "scaleIn",
+          "duration": 2,
+          "ease": "back.out(1.4)"
+        },
+        {
+          "type": "wait",
+          "duration": 0.5
+        },
+        {
+          "type": "panel_activate",
+          "target": "panel_fullscreen",
+          "highlightColor": "#ffffff",
+          "highlightIntensity": 1
+        },
+        {
+          "type": "camera_animate",
+          "target": "main_camera",
+          "to": {
+            "position": [0, 0, 8],
+            "fov": 45
+          },
+          "duration": 3,
+          "ease": "sine.inOut"
+        },
+        {
+          "type": "light_animate",
+          "target": "finale_light",
+          "to": {
+            "intensity": 2,
+            "color": "#87ceeb"
+          },
+          "duration": 2
+        },
+        {
+          "type": "wait",
+          "duration": 2
+        },
+        {
+          "type": "panel_deactivate",
+          "target": "panel_fullscreen"
+        }
+      ],
+      "transitionIn": {
+        "type": "rotateOut",
+        "duration": 1.5
+      },
+      "transitionOut": {
+        "type": "dissolve",
+        "duration": 2
+      },
+      "holdDuration": 2
+    }
+  ]
+}
